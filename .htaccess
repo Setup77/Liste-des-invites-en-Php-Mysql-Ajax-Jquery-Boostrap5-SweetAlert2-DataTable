@@ -1,0 +1,14 @@
+<IfModule mod_deflate.c>
+  SetOutputFilter DEFLATE
+  SetEnvIfNoCase Request_URI \.(?:gif|jpe?g|png|rar|zip)$ no-gzip
+  <IfModule mod_headers.c>
+    Header append Vary User-Agent
+  </IfModule>
+</IfModule>
+
+RewriteEngine On
+
+#----URL
+RewriteRule ^liste-des-invites\.html$ index.php 
+RewriteRule ^attention-pirate\.html$ index.php?sortie=$1[L]
+
